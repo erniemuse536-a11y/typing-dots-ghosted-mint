@@ -19,6 +19,8 @@ def validate(line: str) -> None:
         raise ValueError("Entry must be a single line")
     if line != line.strip():
         raise ValueError("Entry must not have leading or trailing whitespace")
+    if any(ord(char) < 32 or ord(char) == 127 for char in line):
+        raise ValueError("Entry must not contain control characters")
 
 
 def main() -> None:
